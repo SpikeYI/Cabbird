@@ -142,6 +142,15 @@ cabbird_add_plugin(ExplorationTools
 target_link_libraries(ExplorationTools PRIVATE nlohmann_json::nlohmann_json)
 target_compile_options(ExplorationTools PRIVATE /utf-8)
 
+cabbird_add_plugin(AppearanceTool
+    SOURCES plugins/AppearanceTool/plugin.cpp plugins/AppearanceTool/runtime.cpp
+        plugins/AppearanceTool/world.cpp plugins/AppearanceTool/world_dorm.cpp
+        plugins/AppearanceTool/world_wardrobe.cpp
+    MANIFEST plugins/AppearanceTool/manifest.json
+    PACKAGE_NAME AppearanceTool)
+target_link_libraries(AppearanceTool PRIVATE nlohmann_json::nlohmann_json)
+target_compile_options(AppearanceTool PRIVATE /utf-8)
+
 cabbird_add_plugin(LuaConsole
     SOURCES plugins/LuaConsole/plugin.cpp
     MANIFEST plugins/LuaConsole/manifest.json
