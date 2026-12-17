@@ -82,8 +82,8 @@ std::vector<HeroRow> ReadSelected(special_dorm::Runtime& r,Context& c,const Sett
  auto* players=r.Invoke(r.Method(kWorld,"get_playerMgr","Azur.Gameplay.PlayerModule.PlayerManager",{},true));
  auto* mine=players?Call(r,players,"get_myPlayerData","Azur.Gameplay.PlayerModule.MyPlayerData"):nullptr;
  native::Require(mine,"Player data is not ready");
- auto* bag=r.Invoke(r.Method(kWorld,"get_BagMgr","Azur.Gameplay.PlayerModule.BagManager",{},true));
- if(!bag||!r.Read<bool>(bag,"isInit","System.Boolean")){c.ownedOutfits.store(0,std::memory_order_release);return {};}
+//  auto* bag=r.Invoke(r.Method(kWorld,"get_BagMgr","Azur.Gameplay.PlayerModule.BagManager",{},true));
+//  if(!bag||!r.Read<bool>(bag,"isInit","System.Boolean")){c.ownedOutfits.store(0,std::memory_order_release);return {};}
  auto* store=r.Read<Object*>(mine,"heroData","Azur.Gameplay.PlayerModule.HeroStore");
  auto* all=Call(r,store,"GetAllHero","System.Collections.Generic.Dictionary<System.UInt64,Azur.Gameplay.PlayerModule.HeroData>");
  std::map<int,int> selected;std::uint64_t owned{};
@@ -92,7 +92,7 @@ std::vector<HeroRow> ReadSelected(special_dorm::Runtime& r,Context& c,const Sett
   for(auto* key:r.Keys(spawners,64)){auto item=r.Value<std::int32_t>(key);if(item<=0)continue;
    auto spawner=r.Value<std::int32_t>(Call(r,spawners,"get_Item","System.Int32",{"System.Int32"},{&item}));
    if(Int(r,Row(r,"TDWorldSpawner",spawner),"get_resourceId")!=outfit.unit)continue;
-   if(r.Value<std::int32_t>(Call(r,bag,"getItemNumByItemId","System.Int32",{"System.Int32"},{&item}))<=0)continue;
+//    if(r.Value<std::int32_t>(Call(r,bag,"getItemNumByItemId","System.Int32",{"System.Int32"},{&item}))<=0)continue;
    owned|=std::uint64_t{1}<<i;
    auto look=settings.looks.find(outfit.key);
    if(settings.enabled&&look!=settings.looks.end()&&look->second.enabled)selected[outfit.hero]=outfit.unit;
