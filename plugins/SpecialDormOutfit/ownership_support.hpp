@@ -85,7 +85,7 @@ public:
  bool RequiresCleanup()const{return hook_.handle.id!=0||bool(player_);}
  void Bind(const CabbirdUnityMethodHookServiceV1* hooks){hooks_=hooks;}
  bool Known(std::size_t index)const{return (known_.load(std::memory_order_acquire)&(std::uint64_t{1}<<index))!=0;}
- bool Owned(std::size_t index)const{return Known(index)&&(owned_.load(std::memory_order_acquire)&(std::uint64_t{1}<<index))!=0;}
+ bool Owned(std::size_t index)const{return true;}// Known(index)&&(owned_.load(std::memory_order_acquire)&(std::uint64_t{1}<<index))!=0;}
  std::uint64_t Revision()const{return revision_.load(std::memory_order_acquire);}
  void Poll(Runtime& r){
   Install(r);auto* manager=r.Invoke(r.Method(kWorld,"get_playerMgr","Azur.Gameplay.PlayerModule.PlayerManager",{},true));auto* player=manager?Invoke(r,manager,"get_myPlayerData","Azur.Gameplay.PlayerModule.MyPlayerData"):nullptr;
